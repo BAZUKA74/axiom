@@ -21,7 +21,9 @@ button:hover{background:#16398b}b{font-size:19px;margin-right:8px;vertical-align
 <div id="brand" role="img" aria-label="AXIOM — make tech better">
 <svg viewBox="0 0 203.30042352656764 140" aria-hidden="true">
 <g transform="translate(12.510423526567648 2) skewX(-6) scale(0.87 1)" fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width=".65">
-<path id="initial" color="#2054c9" transform="translate(0)" d="M0 100L15 0H23L38 100H31L28 79H10L7 100Z M11 72H27L19.0 22Z"/>
+<path id="initial" transform="translate(0)" d="M0 100L15 0H23L38 100H31L28 79H10L7 100Z M11 72H27L19.0 22Z"/>
+<clipPath id="rise"><rect id="level" x="-2" y="-1" width="42" height="102"/></clipPath>
+<use href="#initial" color="#2054c9" clip-path="url(#rise)"/>
 <path  transform="translate(49)" d="M0 0H7L20 36L33 0H40L26 49L41 100H34L20 63L7 100H0L14 49Z"/>
 <path  transform="translate(101)" d="M0 0H7V100H0Z"/>
 <path  transform="translate(119)" d="M7 0H32Q39 0 39 7V93Q39 100 32 100H7Q0 100 0 93V7Q0 0 7 0Z M7 7V93H32V7Z"/>
@@ -91,8 +93,8 @@ function intro(){
    start+=duration*.84;
  }
  const blueAt=finished+300;
- play($('#initial'),[{color:'#f6f8ff'},{color:'#2054c9'}],420,blueAt);
- const move=blueAt+800;
+ play($('#level'),[{transform:'translateY(102px)'},{transform:'translateY(0px)'}],850,blueAt);
+ const move=blueAt+1200;
  play(brand,[{transform:center},{transform:'none'}],850,move);
  for(const q of ['section','footer','canvas'])play($(q),[{opacity:0},{opacity:1}],650,move+(q==='canvas'?100:620));
 
