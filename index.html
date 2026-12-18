@@ -5,11 +5,9 @@
 *{box-sizing:border-box}body{margin:0;background:#02040a;color:#f6f8ff;font-family:Arial,sans-serif;overflow:hidden;--edge:6vw}
 canvas,main{position:fixed;inset:0;width:100%;height:100%}
 #brand{position:absolute;left:var(--edge);top:6%;width:clamp(138px,14vw,250px);text-align:center;cursor:pointer}
-#brand{font-family:"Agency FB","Liberation Sans Narrow",Arial,sans-serif;font-style:italic;font-weight:900;container-type:inline-size}
-.logo{display:flex;justify-content:center;font-size:44cqw;line-height:1;transform:scaleX(var(--fit,1));width:max-content;margin:auto;position:relative;left:50%;translate:-50%}
-.logo i{display:block;padding:0 .09em;margin:0 -.09em}
-.blue{color:#1745bd}
-em{display:block;white-space:nowrap;font-size:15cqw;letter-spacing:-.03em;transform:scaleX(var(--fit,1));width:max-content;position:relative;left:50%;translate:-50%}
+svg{display:block;width:100%;fill:none;stroke:currentColor}
+#brand{width:clamp(115px,min(15vw,34vh),245px)}
+@media(max-height:520px) and (orientation:landscape){section{top:52%}h1{font-size:min(5vw,10vh)}#brand{top:4%;width:26vh}}
 section{position:absolute;left:var(--edge);top:46%;transform:translateY(-50%)}
 h1{font-size:clamp(29px,5.25vw,110px);line-height:1.04;letter-spacing:-.055em;margin:0;font-weight:700}
 span{color:#628aff}
@@ -21,7 +19,34 @@ button:hover{background:#16398b}b{font-size:19px;margin-right:8px;vertical-align
 <canvas></canvas>
 <main>
 <div id="brand" role="img" aria-label="AXIOM — make tech better">
-<div class="logo"><i class="blue">A</i><i>X</i><i>I</i><i>O</i><i>M</i></div><em>make tech better</em></div>
+<svg viewBox="0 -4 312 156" aria-hidden="true">
+<g transform="translate(22 3) skewX(-11)" stroke-width="16">
+<g stroke="#194dc8">
+<path d="M6 100L23 8H31L48 100"/>
+<path d="M13 68H43"/>
+</g>
+<path d="M67 3L109 99"/>
+<path d="M109 3L67 99"/>
+<path d="M132 1V101"/>
+<path d="M176 9H189Q196 9 196 16V86Q196 93 189 93H165Q158 93 158 86V16Q158 9 165 9H177"/>
+<path d="M222 101V8H225L249 73L273 8H276V101"/>
+</g>
+<g id="tagline" transform="translate(22 116) skewX(-11) scale(1.13 1.25)" stroke-width="3.3">
+<path transform="translate(0)" d="M0 24V7H16Q18 7 18 9V24 M9 7V24"/>
+<path transform="translate(24)" d="M0 11V9Q0 7 2 7H8Q10 7 10 9V23H2Q0 23 0 21V17Q0 15 2 15H10"/>
+<path transform="translate(40)" d="M0 0V24 M10 7L1 15L10 24"/>
+<path transform="translate(56)" d="M10 19V21Q10 23 8 23H2Q0 23 0 21V9Q0 7 2 7H8Q10 7 10 9V15H0"/>
+<path transform="translate(82)" d="M2 2V21Q2 23 4 23H8 M-1 7H8"/>
+<path transform="translate(95)" d="M10 19V21Q10 23 8 23H2Q0 23 0 21V9Q0 7 2 7H8Q10 7 10 9V15H0"/>
+<path transform="translate(111)" d="M10 12V9Q10 7 8 7H2Q0 7 0 9V21Q0 23 2 23H8Q10 23 10 21V18"/>
+<path transform="translate(127)" d="M0 0V24 M0 7H8Q10 7 10 9V24"/>
+<path transform="translate(153)" d="M0 0V23H8Q10 23 10 21V9Q10 7 8 7H0"/>
+<path transform="translate(169)" d="M10 19V21Q10 23 8 23H2Q0 23 0 21V9Q0 7 2 7H8Q10 7 10 9V15H0"/>
+<path transform="translate(185)" d="M2 2V21Q2 23 4 23H8 M-1 7H8"/>
+<path transform="translate(198)" d="M2 2V21Q2 23 4 23H8 M-1 7H8"/>
+<path transform="translate(211)" d="M10 19V21Q10 23 8 23H2Q0 23 0 21V9Q0 7 2 7H8Q10 7 10 9V15H0"/>
+<path transform="translate(227)" d="M0 24V7H6Q8 7 8 9V12"/>
+</g></svg></div>
 <section><h1>Мы разрабатываем<br>современные<br><span>технологии</span></h1></section>
 <footer>© AXIOM 2026<button><b>↻</b>Повторить интро</button></footer>
 </main>
@@ -29,7 +54,7 @@ button:hover{background:#16398b}b{font-size:19px;margin-right:8px;vertical-align
 const $=q=>document.querySelector(q),brand=$('#brand'),canvas=$('canvas'),ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let w,h;
 function resize(){
- for(const el of [$('.logo'),$('em')])el.style.setProperty('--fit',brand.offsetWidth/el.offsetWidth);
+ if(reduce)wave(0);
  w=innerWidth;h=innerHeight;canvas.width=w;canvas.height=h;
 }
 resize();onresize=resize;
@@ -52,17 +77,25 @@ function wave(ms){
  ctx.globalCompositeOperation='source-over';
  if(!reduce)requestAnimationFrame(wave)
 }
-wave(0);
-const glyphs=[...document.querySelectorAll('.logo i')];
+if(!reduce)wave(0);
+const glyphs=[...document.querySelectorAll('svg path')];
 function intro(){
  document.getAnimations().forEach(a=>a.cancel());
- const r=brand.getBoundingClientRect(),scale=Math.min(innerWidth*.72,innerHeight*1.55,790)/r.width;
+ const r=brand.getBoundingClientRect(),scale=Math.min(innerWidth*.72,innerHeight*1.5,790)/r.width;
  const center='translate('+(innerWidth/2-r.left-r.width/2)+'px,'+(innerHeight/2-r.top-r.height/2)+'px) scale('+scale+')';
- const play=(el,frames,duration,delay)=>el.animate(frames,{duration,delay,fill:'backwards',easing:'cubic-bezier(.65,0,.2,1)'});
- play(brand,[{transform:center},{transform:'none'}],980,2450);
- glyphs.forEach((g,i)=>play(g,[{clipPath:"inset(100% 0 0)"},{clipPath:"inset(0 0 0)"}],820,i*210));
- play($('em'),[{opacity:0,translate:'-50% 12px'},{opacity:1,translate:'-50% 0'}],550,1550);
- for(const q of ['section','footer','canvas'])play($(q),[{opacity:0},{opacity:1}],850,q==='canvas'?2550:3110);
+ const play=(el,frames,duration,delay)=>el.animate(frames,{duration,delay,fill:'backwards',easing:'linear'});
+ let start=0;
+ for(const path of glyphs){
+   const length=path.getTotalLength()+1;
+   const duration=length*(path.closest('#tagline')?0.86:1.55);
+   path.style.strokeDasharray=length;
+   play(path,[{strokeDashoffset:length},{strokeDashoffset:0}],duration,start);
+   start+=duration;
+ }
+ const move=start+480;
+ play(brand,[{transform:center},{transform:'none'}],850,move);
+ for(const q of ['section','footer','canvas'])play($(q),[{opacity:0},{opacity:1}],650,move+(q==='canvas'?100:620));
+
 }
 $('button').onclick=brand.onclick=intro;
 if(!reduce)intro();
