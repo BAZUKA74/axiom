@@ -19,19 +19,15 @@ button:hover{background:#16398b}b{font-size:19px;margin-right:8px;vertical-align
 <canvas></canvas>
 <main>
 <div id="brand" role="img" aria-label="AXIOM — make tech better">
-<svg viewBox="0 -4 312 156" aria-hidden="true">
-<g transform="translate(22 3) skewX(-11)" stroke-width="16">
-<g stroke="#194dc8">
-<path d="M6 100L23 8H31L48 100"/>
-<path d="M13 68H43"/>
+<svg viewBox="0 0 203.30042352656764 140" aria-hidden="true">
+<g transform="translate(12.510423526567648 2) skewX(-6) scale(0.87 1)" fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width=".65">
+<path color="#2054c9" transform="translate(0)" d="M0 100L15 0H23L38 100H31L28 79H10L7 100Z M11 72H27L19.0 22Z"/>
+<path  transform="translate(49)" d="M0 0H7L20 36L33 0H40L26 49L41 100H34L20 63L7 100H0L14 49Z"/>
+<path  transform="translate(101)" d="M0 0H7V100H0Z"/>
+<path  transform="translate(119)" d="M7 0H32Q39 0 39 7V93Q39 100 32 100H7Q0 100 0 93V7Q0 0 7 0Z M7 7V93H32V7Z"/>
+<path  transform="translate(169)" d="M0 100V0H8L24 71L40 0H48V100H41V29L27 91H21L7 29V100Z"/>
 </g>
-<path d="M67 3L109 99"/>
-<path d="M109 3L67 99"/>
-<path d="M132 1V101"/>
-<path d="M176 9H189Q196 9 196 16V86Q196 93 189 93H165Q158 93 158 86V16Q158 9 165 9H177"/>
-<path d="M222 101V8H225L249 73L273 8H276V101"/>
-</g>
-<g id="tagline" transform="translate(22 116) skewX(-11) scale(1.13 1.25)" stroke-width="3.3">
+<g id="tagline" transform="translate(15.282071999516502 114) skewX(-6) scale(0.7439930392887156 .96)" stroke-width="2.35">
 <path transform="translate(0)" d="M0 24V7H16Q18 7 18 9V24 M9 7V24"/>
 <path transform="translate(24)" d="M0 11V9Q0 7 2 7H8Q10 7 10 9V23H2Q0 23 0 21V17Q0 15 2 15H10"/>
 <path transform="translate(40)" d="M0 0V24 M10 7L1 15L10 24"/>
@@ -81,16 +77,17 @@ if(!reduce)wave(0);
 const glyphs=[...document.querySelectorAll('svg path')];
 function intro(){
  document.getAnimations().forEach(a=>a.cancel());
- const r=brand.getBoundingClientRect(),scale=Math.min(innerWidth*.72,innerHeight*1.5,790)/r.width;
+ const r=brand.getBoundingClientRect(),scale=Math.min(innerWidth*.72,innerHeight*1.22,650)/r.width;
  const center='translate('+(innerWidth/2-r.left-r.width/2)+'px,'+(innerHeight/2-r.top-r.height/2)+'px) scale('+scale+')';
  const play=(el,frames,duration,delay)=>el.animate(frames,{duration,delay,fill:'backwards',easing:'linear'});
  let start=0;
  for(const path of glyphs){
    const length=path.getTotalLength()+1;
-   const duration=length*(path.closest('#tagline')?0.86:1.55);
+   const duration=length*(path.closest('#tagline')?0.86:1.07);
    path.style.strokeDasharray=length;
    play(path,[{strokeDashoffset:length},{strokeDashoffset:0}],duration,start);
-   start+=duration;
+   if(!path.closest('#tagline')) play(path,[{fillOpacity:0},{fillOpacity:1}],160,start+duration*.76);
+   start+=duration*.84;
  }
  const move=start+480;
  play(brand,[{transform:center},{transform:'none'}],850,move);
