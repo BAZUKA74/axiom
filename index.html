@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXIOM — make tech better</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#02040a;color:#f6f8ff;font-family:Arial,sans-serif;overflow:hidden;--edge:6vw}
+canvas,main{position:fixed;inset:0;width:100%;height:100%}
+#brand{position:absolute;left:var(--edge);top:6%;width:clamp(138px,14vw,250px);text-align:center;cursor:pointer}
+#brand{font-family:"Agency FB","Liberation Sans Narrow",Arial,sans-serif;font-style:italic;font-weight:900;container-type:inline-size}
+.logo{display:flex;justify-content:center;font-size:44cqw;line-height:1;transform:scaleX(var(--fit,1));width:max-content;margin:auto;position:relative;left:50%;translate:-50%}
+.logo i{display:block;padding:0 .09em;margin:0 -.09em}
+.blue{color:#1745bd}
+em{display:block;white-space:nowrap;font-size:15cqw;letter-spacing:-.03em;transform:scaleX(var(--fit,1));width:max-content;position:relative;left:50%;translate:-50%}
+section{position:absolute;left:var(--edge);top:46%;transform:translateY(-50%)}
+h1{font-size:clamp(29px,5.25vw,110px);line-height:1.04;letter-spacing:-.055em;margin:0;font-weight:700}
+span{color:#628aff}
+footer{position:absolute;bottom:6%;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between;font:12px monospace;letter-spacing:.1em;color:#acb9d1}
+button{color:white;background:#060b18aa;border:1px solid #ffffff44;border-radius:28px;padding:12px 19px;font:14px Arial;cursor:pointer}
+button:hover{background:#16398b}b{font-size:19px;margin-right:8px;vertical-align:middle}
+@media(max-width:650px){h1{font-size:8vw}section{top:41%}footer{font-size:10px}button{padding:9px 13px}}
+</style>
+<canvas></canvas>
+<main>
+<div id="brand" role="img" aria-label="AXIOM — make tech better">
+<div class="logo"><i class="blue">A</i><i>X</i><i>I</i><i>O</i><i>M</i></div><em>make tech better</em></div>
+<section><h1>Мы разрабатываем<br>современные<br><span>технологии</span></h1></section>
+<footer>© AXIOM 2026<button><b>↻</b>Повторить интро</button></footer>
+</main>
+<script>
+const $=q=>document.querySelector(q),brand=$('#brand'),canvas=$('canvas'),ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let w,h;
+function resize(){
+ for(const el of [$('.logo'),$('em')])el.style.setProperty('--fit',brand.offsetWidth/el.offsetWidth);
+ w=innerWidth;h=innerHeight;canvas.width=w;canvas.height=h;
+}
+resize();onresize=resize;
+function wave(ms){
+ const t=ms*.00035;
+ ctx.clearRect(0,0,w,h);
+ const glow=ctx.createRadialGradient(w*.8,h*.7,0,w*.8,h*.7,w*.65);
+ glow.addColorStop(0,'#092365');glow.addColorStop(.55,'#04102c');glow.addColorStop(1,'#02040a');
+ ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+ ctx.globalCompositeOperation='lighter';
+ for(let j=0;j<68;j++){
+ const z=j/67;
+ ctx.fillStyle='rgba(38,95,255,'+(.28+.55*z)+')';
+ for(let i=0;i<w;i+=4){
+ const x=i/w;
+ const y=h*((w<650?.79:.72)+.15*z-(w<650?.15:.37)*Math.exp(-((x-.86+.26*z)**2)/.048)+.06*Math.sin(10*x+4*z+t)+.035*Math.cos(17*x-5*z-t));
+ const s=(.55+z)*(.42+x);
+ ctx.fillRect(i,y,s,s);
+ }}
+ ctx.globalCompositeOperation='source-over';
+ if(!reduce)requestAnimationFrame(wave)
+}
+wave(0);
+const glyphs=[...document.querySelectorAll('.logo i')];
+function intro(){
+ document.getAnimations().forEach(a=>a.cancel());
+ const r=brand.getBoundingClientRect(),scale=Math.min(innerWidth*.72,innerHeight*1.55,790)/r.width;
+ const center='translate('+(innerWidth/2-r.left-r.width/2)+'px,'+(innerHeight/2-r.top-r.height/2)+'px) scale('+scale+')';
+ const play=(el,frames,duration,delay)=>el.animate(frames,{duration,delay,fill:'backwards',easing:'cubic-bezier(.65,0,.2,1)'});
+ play(brand,[{transform:center},{transform:'none'}],980,2450);
+ glyphs.forEach((g,i)=>play(g,[{clipPath:"inset(100% 0 0)"},{clipPath:"inset(0 0 0)"}],820,i*210));
+ play($('em'),[{opacity:0,translate:'-50% 12px'},{opacity:1,translate:'-50% 0'}],550,1550);
+ for(const q of ['section','footer','canvas'])play($(q),[{opacity:0},{opacity:1}],850,q==='canvas'?2550:3110);
+}
+$('button').onclick=brand.onclick=intro;
+if(!reduce)intro();
+</script></html>
