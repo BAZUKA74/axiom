@@ -13,9 +13,9 @@ svg{display:block;width:100%;fill:none;stroke:currentColor}
 #brand{width:clamp(115px,min(15vw,34vh),245px)}
 @media(max-height:520px) and (orientation:landscape){main section{top:52%}h1{font-size:min(5vw,10vh)}#brand{top:4%;width:26vh}}
 main section{position:absolute;left:var(--edge);top:46%;transform:translateY(-50%)}
-h1{font-size:clamp(29px,5.25vw,110px);line-height:1.04;letter-spacing:-.055em;margin:0;font-weight:700}
-span{color:#628aff}
-footer{position:absolute;bottom:6%;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between;font:12px monospace;letter-spacing:.1em;color:#acb9d1}
+h1{font-size:clamp(29px,4.8vw,110px);line-height:1.04;letter-spacing:-.045em;margin:0;font-weight:500}
+
+footer{position:absolute;bottom:6%;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between;font:14px Arial;color:#999}
 footer span{font:26px Arial;color:white}
 #deck{position:fixed;inset:0;transition:transform .68s cubic-bezier(.76,0,.24,1)}
 #deck.next{transform:translateY(-100%)}
@@ -23,22 +23,22 @@ footer span{font:26px Arial;color:white}
 #top{touch-action:pan-x pinch-zoom;overflow:hidden}
 #projects{overflow-y:auto;overscroll-behavior:contain}
 @media(prefers-reduced-motion:reduce){#deck{transition:none}}
-@media(max-width:650px){h1{font-size:8vw}main section{top:41%}footer{font-size:10px}}
-#projects{position:relative;background:linear-gradient(145deg,#07142b,#02040a 55%);padding:10vh var(--edge);min-height:100vh;color:#f6f8ff}
-header,.project{display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media(max-width:650px){h1{font-size:8.1vw}main section{top:41%}footer{font-size:12px}}
+#projects{position:relative;background:#000;padding:10vh var(--edge);min-height:100vh;color:#f6f8ff}
+.project{align-items:center;gap:16px}
 header{margin-bottom:8vh}
-h2{font-size:clamp(32px,5vw,96px);letter-spacing:-.055em;margin:0}
+h2{font-weight:500;font-size:clamp(32px,4.6vw,96px);letter-spacing:-.045em;margin:0}
 
-.project{border-top:1px solid #293852;display:grid;grid-template-columns:6% 35% 1fr auto;padding:5vh 0}
-.project:last-child{border-bottom:1px solid #293852}
-small{font:15px monospace;color:#729cff}
-strong{font-size:clamp(22px,3vw,60px);letter-spacing:-.04em}
-p{margin:0;color:#b1bfda;line-height:1.55;max-width:39ch}
-.project b{font:28px Arial;color:#739cff}
+.project{border-top:1px solid #292929;display:grid;grid-template-columns:42% 1fr auto;padding:5vh 0}
+.project:last-child{border-bottom:1px solid #292929}
+
+strong{font-weight:500;font-size:clamp(22px,3vw,60px);letter-spacing:-.04em}
+p{margin:0;color:#aaa;line-height:1.55;max-width:39ch}
+.project b{font:28px Arial;color:#aaa}
 .project:hover strong{color:#709bff}
-@media(max-width:720px){#projects{padding-block:7vh}header{margin-bottom:5vh}.project{grid-template-columns:26px 1fr auto;padding:4vh 0;gap:9px}.project p{grid-area:2/2/3/4;font-size:14px}.project b{grid-area:1/3}}
+@media(max-width:720px){#projects{padding-block:7vh}header{margin-bottom:5vh}.project{grid-template-columns:1fr auto;padding:4vh 0;gap:8px}.project p{grid-area:2/1/3/3;font-size:14px}.project b{grid-area:1/2}}
 @media(max-height:700px){#projects{padding-block:5dvh}header{margin-bottom:3dvh}.project{padding:2.5dvh 0}h2{font-size:clamp(28px,6dvh,42px)}}
-@media(max-height:490px) and (orientation:landscape){.project{grid-template-columns:4% 29% 1fr auto;gap:8px}.project p{grid-area:auto;font-size:12px;line-height:1.3}.project b{grid-area:auto;font-size:18px}strong{font-size:17px}}
+@media(max-height:490px) and (orientation:landscape){.project{grid-template-columns:32% 1fr auto;gap:8px}.project p{grid-area:auto;font-size:12px;line-height:1.3}.project b{grid-area:auto;font-size:18px}strong{font-size:17px}}
 </style>
 <div id="deck"><main id="top">
 <canvas></canvas>
@@ -69,14 +69,14 @@ p{margin:0;color:#b1bfda;line-height:1.55;max-width:39ch}
 <path transform="translate(211)" d="M10 19V21Q10 23 8 23H2Q0 23 0 21V9Q0 7 2 7H8Q10 7 10 9V15H0"/>
 <path transform="translate(227)" d="M0 24V7H6Q8 7 8 9V12"/>
 </g></svg></div>
-<section><h1>Мы разрабатываем<br>современные<br><span>технологии</span></h1></section>
+<section><h1>Собираем устройства<br>на ESP32 и делаем<br>веб-анимацию</h1></section>
 <footer>© AXIOM 2026<span aria-hidden="true">↓</span></footer>
 </main>
 <section id="projects" aria-labelledby="projects-title">
-<header><h2 id="projects-title">Наши <span>проекты</span></h2></header>
-<a class="project" href="https://github.com/BAZUKA74/cyd-photo-frame"><small>01</small><strong>CYD PhotoFrame</strong><p>Фоторамка на ESP32. На экран можно отправлять фотографии по Wi-Fi и рисовать в реальном времени.</p><b aria-label="GitHub">↗</b></a>
-<a class="project" href="https://github.com/BAZUKA74/openai-motion"><small>02</small><strong>OpenAI Motion</strong><p>Неофициальная анимация логотипа OpenAI в браузере с помощью Canvas и WebGL.</p><b aria-label="GitHub">↗</b></a>
-<a class="project" href="https://github.com/BAZUKA74/axiom"><small>03</small><strong>AXIOM</strong><p>Исходный код этого сайта. Буквы логотипа рисуются по контуру SVG, а волна из точек движется на Canvas.</p><b aria-label="GitHub">↗</b></a>
+<header><h2 id="projects-title">Наши проекты</h2></header>
+<a class="project" href="https://github.com/BAZUKA74/cyd-photo-frame"><strong>CYD PhotoFrame</strong><p>Фоторамка на ESP32 принимает снимки по Wi-Fi. На экране можно рисовать.</p><b aria-label="GitHub">↗</b></a>
+<a class="project" href="https://github.com/BAZUKA74/openai-motion"><strong>OpenAI Motion</strong><p>Неофициальная анимация логотипа OpenAI на Canvas и WebGL.</p><b aria-label="GitHub">↗</b></a>
+<a class="project" href="https://github.com/BAZUKA74/axiom"><strong>AXIOM</strong><p>Код этого сайта и заставки AXIOM.</p><b aria-label="GitHub">↗</b></a>
 </section></div>
 <script>
 const $=q=>document.querySelector(q),brand=$('#brand'),canvas=$('canvas'),ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -87,22 +87,25 @@ function resize(){
 }
 resize();onresize=resize;
 function wave(ms){
- const t=ms*.00035;
+ const t=ms*.00018;
  ctx.clearRect(0,0,w,h);
- const glow=ctx.createRadialGradient(w*.8,h*.7,0,w*.8,h*.7,w*.65);
- glow.addColorStop(0,'#092365');glow.addColorStop(.55,'#04102c');glow.addColorStop(1,'#02040a');
- ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
- ctx.globalCompositeOperation='lighter';
- for(let j=0;j<68;j++){
- const z=j/67;
- ctx.fillStyle='rgba(38,95,255,'+(.28+.55*z)+')';
- for(let i=0;i<w;i+=4){
- const x=i/w;
- const y=h*((w<650?.79:.72)+.15*z-(w<650?.15:.37)*Math.exp(-((x-.86+.26*z)**2)/.048)+.06*Math.sin(10*x+4*z+t)+.035*Math.cos(17*x-5*z-t));
- const s=(.55+z)*(.42+x);
- ctx.fillRect(i,y,s,s);
- }}
- ctx.globalCompositeOperation='source-over';
+ const mobile=w<650;
+ const lines=32;
+ ctx.lineWidth=.85;
+ for(let j=0;j<lines;j++){
+   const z=j/(lines-1);
+   ctx.strokeStyle='rgba(40,93,217,'+(.18+.58*z*z)+')';
+   ctx.beginPath();
+   for(let i=0;i<=w+3;i+=3){
+     const x=i/w;
+     const amp=Math.exp(-Math.pow((x-.83)/(mobile?.48:.29),2));
+     const phase=x*7.8+z*2.7+t;
+     const y=h*((mobile?.74:.67)+.018*z+amp*(mobile?.115:.21)*
+       (Math.sin(phase)+.23*Math.sin(phase*2+z*3-t*.7)));
+     ctx.lineTo(i,y);
+   }
+   ctx.stroke();
+ }
  if(!reduce)requestAnimationFrame(wave)
 }
 if(!reduce)wave(0);
