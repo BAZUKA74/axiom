@@ -93,8 +93,8 @@ function intro(){
    start+=duration*.84;
  }
  const blueAt=finished+300;
- play($('#level'),[{transform:'translateY(102px)'},{transform:'translateY(0px)'}],850,blueAt);
- const move=blueAt+1200;
+ play($('#level'),[{transform:'translateY(102px)'},{transform:'translateY(0px)'}],400,blueAt);
+ const move=blueAt+750;
  play(brand,[{transform:center},{transform:'none'}],850,move);
  for(const q of ['section','footer','canvas'])play($(q),[{opacity:0},{opacity:1}],650,move+(q==='canvas'?100:620));
 
