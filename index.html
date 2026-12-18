@@ -3,8 +3,8 @@
 <title>AXIOM — make tech better</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#000;color:#f6f8ff;font-family:Arial,sans-serif;overflow-x:hidden;--edge:6vw}
-html{scroll-behavior:smooth}
-canvas,main{position:relative;width:100%;height:100vh;height:100svh}
+html,body{overflow:hidden;overscroll-behavior:none}
+canvas,main{position:relative;width:100%;height:100vh;height:100dvh}
 canvas{position:absolute;inset:0}
 a{color:inherit;text-decoration:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -17,8 +17,12 @@ h1{font-size:clamp(29px,5.25vw,110px);line-height:1.04;letter-spacing:-.055em;ma
 span{color:#628aff}
 footer{position:absolute;bottom:6%;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between;font:12px monospace;letter-spacing:.1em;color:#acb9d1}
 footer span{font:26px Arial;color:white}
-html{scroll-snap-type:y proximity}
-main,#projects{scroll-snap-align:start}
+#deck{position:fixed;inset:0;transition:transform .68s cubic-bezier(.76,0,.24,1)}
+#deck.next{transform:translateY(-100%)}
+#deck>main,#deck>#projects{height:100%;min-height:0}
+#top{touch-action:pan-x pinch-zoom;overflow:hidden}
+#projects{overflow-y:auto;overscroll-behavior:contain}
+@media(prefers-reduced-motion:reduce){#deck{transition:none}}
 @media(max-width:650px){h1{font-size:8vw}main section{top:41%}footer{font-size:10px}}
 #projects{position:relative;background:linear-gradient(145deg,#07142b,#02040a 55%);padding:10vh var(--edge);min-height:100vh;color:#f6f8ff}
 header,.project{display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -33,9 +37,11 @@ p{margin:0;color:#b1bfda;line-height:1.55;max-width:39ch}
 .project b{font:28px Arial;color:#739cff}
 .project:hover strong{color:#709bff}
 @media(max-width:720px){#projects{padding-block:7vh}header{margin-bottom:5vh}.project{grid-template-columns:26px 1fr auto;padding:4vh 0;gap:9px}.project p{grid-area:2/2/3/4;font-size:14px}.project b{grid-area:1/3}}
+@media(max-height:700px){#projects{padding-block:5dvh}header{margin-bottom:3dvh}.project{padding:2.5dvh 0}h2{font-size:clamp(28px,6dvh,42px)}}
+@media(max-height:490px) and (orientation:landscape){.project{grid-template-columns:4% 29% 1fr auto;gap:8px}.project p{grid-area:auto;font-size:12px;line-height:1.3}.project b{grid-area:auto;font-size:18px}strong{font-size:17px}}
 </style>
+<div id="deck"><main id="top">
 <canvas></canvas>
-<main id="top">
 <div id="brand" role="img" aria-label="AXIOM — make tech better">
 <svg viewBox="0 0 203.30042352656764 140" aria-hidden="true">
 <g transform="translate(12.510423526567648 2) skewX(-6) scale(0.87 1)" fill="currentColor" fill-rule="evenodd" stroke="currentColor" stroke-width=".65">
@@ -71,7 +77,7 @@ p{margin:0;color:#b1bfda;line-height:1.55;max-width:39ch}
 <a class="project" href="https://github.com/BAZUKA74/cyd-photo-frame"><small>01</small><strong>CYD PhotoFrame</strong><p>Фоторамка на ESP32. На экран можно отправлять фотографии по Wi-Fi и рисовать в реальном времени.</p><b aria-label="GitHub">↗</b></a>
 <a class="project" href="https://github.com/BAZUKA74/openai-motion"><small>02</small><strong>OpenAI Motion</strong><p>Неофициальная анимация логотипа OpenAI в браузере с помощью Canvas и WebGL.</p><b aria-label="GitHub">↗</b></a>
 <a class="project" href="https://github.com/BAZUKA74/axiom"><small>03</small><strong>AXIOM</strong><p>Исходный код этого сайта. Буквы логотипа рисуются по контуру SVG, а волна из точек движется на Canvas.</p><b aria-label="GitHub">↗</b></a>
-</section>
+</section></div>
 <script>
 const $=q=>document.querySelector(q),brand=$('#brand'),canvas=$('canvas'),ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let w,h;
@@ -124,5 +130,56 @@ function intro(){
 
 }
 
-if(!reduce && !location.hash)intro();
+const deck=$('#deck'),home=$('#top'),projects=$('#projects');
+let next=false;
+function showSlide(toProjects){
+ if(next===toProjects)return;
+ if(toProjects){
+   for(const a of home.getAnimations({subtree:true}))a.finish();
+   projects.scrollTop=0;
+ }
+ next=toProjects;
+ home.inert=next;
+ projects.inert=!next;
+ deck.classList.toggle('next',next);
+}
+projects.inert=true;
+if(location.hash==='#projects')showSlide(true);
+else if(!reduce)intro();
+
+let distance=0,lastWheel=0;
+addEventListener('wheel',e=>{
+ if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+ if(next&&(e.deltaY>0||projects.scrollTop>1))return;
+ e.preventDefault();
+ const now=performance.now();
+ if(now-lastWheel>160||distance*e.deltaY<0)distance=0;
+ lastWheel=now;
+ distance+=e.deltaY*(e.deltaMode?32:1);
+ if(Math.abs(distance)>=18){
+   showSlide(distance>0);
+   distance=0;
+ }
+},{passive:false});
+
+let swipe;
+addEventListener('touchstart',e=>{
+ swipe=e.touches.length===1&&(!next||projects.scrollTop<=1)?e.touches[0]:null;
+},{passive:true});
+addEventListener('touchend',e=>{
+ if(!swipe)return;
+ const end=e.changedTouches[0],dy=swipe.clientY-end.clientY;
+ if(Math.abs(dy)>36&&Math.abs(dy)>Math.abs(swipe.clientX-end.clientX))showSlide(dy>0);
+ swipe=null;
+});
+addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ const down=['ArrowDown','PageDown','End',' '].includes(e.key);
+ const up=['ArrowUp','PageUp','Home'].includes(e.key);
+ if(!down&&!up)return;
+ if(next&&(down||(projects.scrollTop>1&&e.key!=='Home'))){
+   projects.scrollBy(0,(down?1:-1)*projects.clientHeight*.8);
+ }else showSlide(down);
+ e.preventDefault();
+});
 </script></html>
